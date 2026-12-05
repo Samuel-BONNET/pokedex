@@ -1,13 +1,14 @@
 <template>
-  <div class="flex bg-neutral-300 border-4 border-neutral-700 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-6 flex-col  gap-4 w-fit mx-auto text-neutral-900 font-mono">
-    <span class="text-3xl font-bold mx-auto">{{ text.settings.title }}</span>
+  <div class="flex flex-col gap-4 w-fit mx-auto" :class="classes.card">
+    <span class="text-3xl mx-auto" :class="classes.title">{{ text.settings.title }}</span>
 
-    <span class="text-xl font-bold">Visual</span>
+    <span class="text-xl" :class="classes.title">{{ text.settings.visual }}</span>
     <div>
-      <EnableBtn text="See twin games" :action="toggleGame" :enable="seeAllGames" />
+      <EnableBtn :text="`${text.option.theme} : ${layout}`" :action="toggleLayout" :textBtn="text.settings.switch" :buttonClass="classes.button" />
+      <EnableBtn text="See twin games" :action="toggleGame" :enable="seeAllGames" :buttonClass="classes.button" />
     </div>
 
-    <span class="text-xl font-bold">Compte</span>
+    <span class="text-xl" :class="classes.title">{{ text.settings.account }}</span>
 
     <div class="flex flex-col gap-2">
       <a type="button" @click="" class="text-xs font-bold text-red-600 hover:text-red-700 cursor-pointer underline">
@@ -21,8 +22,11 @@
 </template>
 
 <script setup lang="ts">
+import {useTheme} from "~/composables/useTheme.ts";
+
 const { seeAllGames, toggleGame } = useToggle()
 const { text } = useLang()
+const { layout, classes, toggleLayout } = useTheme()
 </script>
 
 <style scoped>

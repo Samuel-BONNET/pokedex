@@ -205,7 +205,10 @@
       }
     },
     "settings": {
-      "title": "Settings"
+      "title": "Settings",
+      "visual": "Apparence",
+      "account": "Compte",
+      "switch": "Changer"
     },
     "stats": {
       "hp": "Hp",

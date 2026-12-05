@@ -1,0 +1,14 @@
+{
+  "modern": {
+    "shell": "font-sans text-neutral-800",
+    "card": "rounded-2xl bg-white/90 p-6 shadow-lg ring-1 ring-black/5 backdrop-blur-sm",
+    "button": "w-fit rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40",
+    "title": "font-sans font-semibold"
+  },
+  "gameboy": {
+    "shell": "font-mono text-neutral-900",
+    "card": "border-4 border-neutral-700 bg-neutral-300 p-6 font-mono text-neutral-900 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]",
+    "button": "w-fit border-2 border-neutral-700 bg-white px-4 py-2 text-xs font-bold text-neutral-800 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all hover:bg-neutral-100 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none",
+    "title": "font-mono font-bold"
+  }
+}
