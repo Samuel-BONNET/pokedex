@@ -51,6 +51,26 @@ export const VERSION_TO_GROUP: Record<string, string> = {
   'icons': 'icons',
 }
 
+const GROUP_TO_VERSIONS = new Map<string, string[]>()
+for (const [version, group] of Object.entries(VERSION_TO_GROUP)) {
+  const versions = GROUP_TO_VERSIONS.get(group) ?? []
+  versions.push(version)
+  GROUP_TO_VERSIONS.set(group, versions)
+}
+
+const SPRITE_KEY_ALIASES: Record<string, string[]> = {
+  'omega-ruby-alpha-sapphire': ['omegaruby-alphasapphire'],
+  'sun-moon': ['ultra-sun-ultra-moon'],
+}
+
+/**
+ * Clés "sprite" PokeAPI (sprites.versions) pouvant correspondre à un nom de groupe de jeux.
+ * Permet de matcher une disponibilité (availableGames[].game) avec le nameEn d'un Game.
+ */
+export function gameSpriteKeys(name: string): string[] {
+  return [name, ...(GROUP_TO_VERSIONS.get(name) ?? []), ...(SPRITE_KEY_ALIASES[name] ?? [])]
+}
+
 export const VERSION_TO_COVER_VARIANT: Record<string, string> = {
   'red': 'red-blue1',
   'blue': 'red-blue2',

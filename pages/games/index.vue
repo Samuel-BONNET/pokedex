@@ -125,7 +125,7 @@ const allEntries = computed<GameEntry[]>(() => {
   return out
 })
 
-const filteredEntries = computed(() => seeAllGames.value ? mainEntries.value.filter(e => e.currentSprite) : allEntries.value.filter(e => e.currentSprite))
+const filteredEntries = computed(() => seeAllGames.value ? allEntries.value.filter(e => e.currentSprite) : mainEntries.value.filter(e => e.currentSprite))
 
 const loopedEntries = computed(() => [
   ...filteredEntries.value,
@@ -202,14 +202,5 @@ function scrollNext() {
 </script>
 
 <style scoped>
-.blur-light {
-  filter: blur(5px);
-}
-.blur-strong {
-  filter: blur(8px);
-}
 
-.blur-extrem {
-  filter: blur(12px);
-}
 </style>
