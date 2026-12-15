@@ -10,7 +10,7 @@
                ? 'border-amber-400 shadow-[3px_3px_0px_0px_rgba(237,141,24,1)] hover:-translate-y-0.5'
                : pokemon.isOwned
                  ? 'border-neutral-800 shadow-[3px_3px_0px_0px_rgba(0,0,0,0.7)] hover:-translate-y-0.5'
-                 : 'border-neutral-400 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.3)] opacity-75 hover:opacity-100 hover:border-neutral-700']">
+                 : 'border-neutral-400 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.3)] hover:opacity-100 hover:border-neutral-700', ( isGrayScale && 'opacity-75' )]">
     <div class="relative flex justify-between w-full items-center mb-1">
       <span class="text-[10px] font-bold text-neutral-600 bg-neutral-200 px-1 border border-neutral-400">
         #{{ String(pokemon.pokeNumber).padStart(3, '0') }}
@@ -26,7 +26,8 @@
       </div>
       <img ref="spriteEl"
            :src="pokemon.isShiny && pokemon.currentSprite ? shinyUrl(pokemon.currentSprite) ?? undefined : pokemon.currentSprite ?? undefined"
-           :class="imageLoader ? (pokemon.isShiny || pokemon.isOwned ? 'w-full h-full object-contain' : 'w-full h-full object-contain grayscale') : 'w-0 h-0 overflow-hidden opacity-0'"
+           :class="[ imageLoader ? 'w-full h-full object-contain' : 'w-full h-full object-contain opacity-0',
+                   { grayscale: imageLoader && isGrayScale }]"
            loading="lazy"
            @load="onSpriteLoaded"/>
     </div>
@@ -44,6 +45,7 @@
 
 <script setup lang="ts">
 import {shinyUrl} from "#server/utils/sprite";
+import { VERSION_TO_GROUP } from "~/utils/gameVersions.ts";
 
 const { img } = useLang()
 
@@ -55,9 +57,11 @@ const props = defineProps<{
     currentSprite: string | null
     isShiny: boolean
     isOwned: boolean
+    capturedGame: string[]
   }
   selected?: boolean
   rangeStartEnd?: boolean
+  gameSearch: string[]
 }>()
 
 const imageLoader = ref(false)
@@ -70,4 +74,12 @@ function onSpriteLoaded() {
 onMounted(() => {
   if (spriteEl.value?.complete) imageLoader.value = true
 })
+
+const hasGameMatch = computed(() => {
+  if (props.gameSearch.length === 0) return false
+  const groups = new Set(props.pokemon.capturedGame.map(v => VERSION_TO_GROUP[v] ?? v))
+  return props.gameSearch.some(g => groups.has(g))
+})
+
+const isGrayScale = computed(() => props.gameSearch.length > 0 ? !hasGameMatch.value : !props.pokemon.isOwned)
 </script>

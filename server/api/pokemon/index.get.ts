@@ -34,13 +34,17 @@ export default defineEventHandler(async (event) => {
             }
         },
     })
-    return pokemon.map(p => ({
-        ...p,
-        types: p.types.map(t => t.type.nameEn),
-        isOwned: p.statuts.find(s => s.idUser === idUser)?.isOwned ?? false,
-        isShiny: p.statuts.find(s => s.idUser === idUser)?.isShiny ?? false,
-        capturedGame: p.statuts.find(s => s.idUser === idUser)?.capturedGame ?? [],
-        currentSprite: p.pokemonPreferences.find(s => s.idUser === idUser)?.currentSprite ?? findSpriteByOrder(p.availableGames, orderedName) ?? findSpriteByOrder(p.availableGames, orderedNameSys) ?? p.pokemonPreferences.find(s => s.idUser === SYSTEM_USER_ID)?.currentSprite ?? null,
-        statuts: undefined,
-    }))
+    return pokemon.map(p => {
+        const statut = p.statuts.find(s => s.idUser === idUser)
+        const capturedGame = Array.isArray(statut?.capturedGame) ? statut.capturedGame.filter((v): v is string => typeof v === 'string') : []
+        return {
+            ...p,
+            types: p.types.map(t => t.type.nameEn),
+            isOwned: p.statuts.find(s => s.idUser === idUser)?.isOwned ?? false,
+            isShiny: p.statuts.find(s => s.idUser === idUser)?.isShiny ?? false,
+            capturedGame,
+            currentSprite: p.pokemonPreferences.find(s => s.idUser === idUser)?.currentSprite ?? findSpriteByOrder(p.availableGames, orderedName) ?? findSpriteByOrder(p.availableGames, orderedNameSys) ?? p.pokemonPreferences.find(s => s.idUser === SYSTEM_USER_ID)?.currentSprite ?? null,
+            statuts: undefined,
+        }
+    })
 })

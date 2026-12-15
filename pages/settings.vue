@@ -5,6 +5,7 @@
     <span class="text-xl font-bold">Visual</span>
     <div>
       <EnableBtn text="See twin games" :action="toggleGame" :enable="seeAllGames" />
+      <EnableBtn text="Retro interface" :action="toggleMode" :enable="mode === 'retro'" />
     </div>
 
     <span class="text-xl font-bold">Compte</span>
@@ -22,6 +23,7 @@
 
 <script setup lang="ts">
 const { seeAllGames, toggleGame } = useToggle()
+const { mode, toggleMode } = useThemeMode()
 const { text } = useLang()
 </script>
 
